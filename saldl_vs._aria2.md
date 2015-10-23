@@ -39,26 +39,33 @@ and **aria2**. I will try to document some differences in this page.
     libcurl depends on for HTTP/2 support. But HTTP/2 is still not
     available in aria2.
 
-## Download Strategies
+## Download & Storage Modes
 
 TODO
 
 ## Interfaces
 
-TODO: Verbosity, logging, colors, ...
-
 | Interfaces             | aria2                | saldl
 |------------------------|----------------------|-----------------------
 | CLI                    | yes                  | yes
-| CLI (inorder progress) | N/A                  | yes
 | Client/Server (RPC)    | yes                  | no
 
-## Storage Modes
+| CLI features           | aria2                | saldl
+|------------------------|----------------------|-----------------------
+| Custom status          | yes                  | N/A (on/off)
+| Multiline status       | N/A                  | yes
+| Inorder progress       | N/A                  | yes
+| Colors                 | N/A                  | yes
+| Log/Verbosity levels   | yes<sup>(1)</sup>    | yes
+| Log to file            | --log=file           | 2>file (using the shell)
 
-TODO
+(1) aria2c has independent log levels for console (`--console-log-level`)
+    and files (`--log-level`).
 
 ## HTTP(s) Defaults
 
 TODO
+
+## Design , language ...
 
 ## TODO
