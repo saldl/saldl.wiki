@@ -32,7 +32,7 @@ and **aria2**. I will try to document some differences in this page.
 | Multiple Sources   | yes                  | N/A
 | Metakink           | yes                  | N/A
 
-(1) Protocol availability is dependent on libcurl and features/libraries
+(1) Protocol availability is dependent on libcurl features/libraries
     enabled at build time.
 
 (2) The author of aria2 is actually the author of nghttp2, the library
@@ -41,7 +41,22 @@ and **aria2**. I will try to document some differences in this page.
 
 ## Download & Storage Modes
 
-TODO
+|                      | aria2                             | saldl
+|----------------------|-----------------------------------|-----------------------------------
+Download in order      | --stream-piece-selector=inorder   |
+tmp files for chunks   | no                                | default
+mem bufs for chunks    | yes<sup>1</sup>                   | -m / --memory-buffers<sup>2</sup>
+Resume data            | binary                            | plain text
+Dry run                | yes                               | yes
+Read-only              | no                                | yes
+
+(1) aria2 uses a single cache with a size limit (`--disk-cache`). 
+
+(2) saldl uses a memory buffer for each piece/chunk. The buffer is only
+    freed after the chunk is finished and merged. This is done
+    asychrounsly. If writing to storage becomes slow, the total size
+    of memory buffers will dynamically increase instead of slowing down
+    the download.
 
 ## Interfaces
 
@@ -69,3 +84,5 @@ TODO
 ## Design , language ...
 
 ## TODO
+
+auto-rename yes no
