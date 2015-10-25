@@ -39,16 +39,19 @@ and **aria2**. I will try to document some differences in this page.
     libcurl depends on for HTTP/2 support. But HTTP/2 is still not
     available in aria2.
 
+TODO: TLS backends
+
 ## Download & Storage Modes
 
 |                      | aria2                             | saldl
 |----------------------|-----------------------------------|-----------------------------------
-Download in order      | --stream-piece-selector=inorder   |
-tmp files for chunks   | no                                | default
+Download in order      | --stream-piece-selector=inorder   | default
+Not in order           | default                           | -w / --whole-file
+tmp files for chunks   | N/A                               | default
 mem bufs for chunks    | yes<sup>1</sup>                   | -m / --memory-buffers<sup>2</sup>
 Resume data            | binary                            | plain text
 Dry run                | yes                               | yes
-Read-only              | no                                | yes
+Read-only              | N/A                               | yes
 
 (1) aria2 uses a single cache with a size limit (`--disk-cache`). 
 
