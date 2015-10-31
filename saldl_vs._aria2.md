@@ -27,7 +27,7 @@ and **aria2**. I will try to document some differences in this page.
 |---------------------------|----------------------|--------------------
 | Network library           | internal             | libcurl
 | Supported protocols       | 5+                   | 22+<sup>(1)</sup>
-| TLS/SSl backend choices   | 4+<sup>(2)</sup>     | 10+<sup>(3)</sup>
+| TLS/SSL backend choices   | 4+<sup>(2)</sup>     | 10+<sup>(3)</sup>
 | HTTP/2                    | N/A<sup>(4)</sup>    | yes<sup>(5)</sup>
 | Bittorrent                | yes                  | no
 | Multiple Sources          | yes                  | N/A
