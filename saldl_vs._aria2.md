@@ -26,7 +26,7 @@ and **aria2**. I will try to document some differences in this page.
 | Protocols                 | aria2                | saldl
 |---------------------------|----------------------|--------------------
 | Network library           | internal             | libcurl
-| Number                    | 5+                   | 22+<sup>(1)</sup>
+| Supported protocols       | 5+                   | 22+<sup>(1)</sup>
 | TLS/SSl backend choices   | 4+<sup>(2)</sup>     | 10+<sup>(3)</sup>
 | HTTP/2                    | N/A<sup>(4)</sup>    | yes<sup>(5)</sup>
 | Bittorrent                | yes                  | no
@@ -36,9 +36,9 @@ and **aria2**. I will try to document some differences in this page.
 (1) Protocol availability is dependent on libcurl features/libraries
     enabled at build time.
 
-(2) [https://github.com/tatsuhiro-t/aria2#dependency](aria2's HTTPS dependencies)
+(2) [aria2's HTTPS dependencies](https://github.com/tatsuhiro-t/aria2#dependency).
 
-(3) libcurl's [http://curl.haxx.se/docs/ssl-compared.html](SSL libraries compared) page.
+(3) libcurl's [SSL libraries compared](http://curl.haxx.se/docs/ssl-compared.html) page.
 
 (4) The author of aria2 is actually the author of (lib)nghttp2, the library libcurl
     depends on for HTTP/2 support. But HTTP/2 is still not available in aria2.
