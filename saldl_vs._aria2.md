@@ -7,7 +7,7 @@ and **aria2**. I will try to document some differences in this page.
 
 1- My knowledge of aria2's internals is very limited.
 
-2- This document is going to be inevitably biased!
+2- This content of this document is inevitably biased!
 
 3- The information presented here might become outdated with future
    developments in both projects.
@@ -23,23 +23,27 @@ and **aria2**. I will try to document some differences in this page.
 
 ## Protocols
 
-| Protocols          | aria2                | saldl
-|--------------------|----------------------|-----------------------
-| Network library    | internal             | libcurl
-| Number             | 5+                   | 22+<sup>(1)</sup>
-| HTTP/2             | N/A<sup>(2)</sup>    | yes<sup>(1)</sup>
-| Bittorrent         | yes                  | no
-| Multiple Sources   | yes                  | N/A
-| Metakink           | yes                  | N/A
+| Protocols                 | aria2                | saldl
+|---------------------------|----------------------|--------------------
+| Network library           | internal             | libcurl
+| Number                    | 5+                   | 22+<sup>(1)</sup>
+| TLS/SSl backend choices   | 4+<sup>(2)</sup>     | 10+<sup>(3)</sup>
+| HTTP/2                    | N/A<sup>(4)</sup>    | yes<sup>(5)</sup>
+| Bittorrent                | yes                  | no
+| Multiple Sources          | yes                  | N/A
+| Metakink                  | yes                  | N/A
 
 (1) Protocol availability is dependent on libcurl features/libraries
     enabled at build time.
 
-(2) The author of aria2 is actually the author of nghttp2, the library
-    libcurl depends on for HTTP/2 support. But HTTP/2 is still not
-    available in aria2.
+(2) [https://github.com/tatsuhiro-t/aria2#dependency](aria2's HTTPS dependencies)
 
-TODO: TLS backends
+(3) libcurl's [http://curl.haxx.se/docs/ssl-compared.html](SSL libraries compared) page.
+
+(4) The author of aria2 is actually the author of (lib)nghttp2, the library libcurl
+    depends on for HTTP/2 support. But HTTP/2 is still not available in aria2.
+
+(5) Requires libnghttp2-enabled libcurl build.
 
 ## Download & Storage Modes
 
@@ -49,7 +53,7 @@ Download in order      | --stream-piece-selector=inorder   | default
 Not in order           | default                           | -w / --whole-file
 tmp files for chunks   | N/A                               | default
 mem bufs for chunks    | yes<sup>1</sup>                   | -m / --memory-buffers<sup>2</sup>
-Resume data            | binary                            | plain text
+Resume info            | binary                            | plain text
 Dry run                | yes                               | yes
 Read-only              | N/A                               | yes
 
